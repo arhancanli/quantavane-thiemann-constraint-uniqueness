@@ -1,0 +1,38 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', 'paper/main.tex', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NumPy, mpmath, python-flint
+        run: python3 -m pip install numpy mpmath python-flint
+      - name: null_value_a.py, eigenvalue of C_31, ball arithmetic, controls
+        run: ./run_and_check.sh python3 null_value_a.py
+      - name: null_value_b.py, the same with integers, controls
+        run: ./run_and_check.sh python3 null_value_b.py
+      - name: null_value_c.py, closed forms against the operators, third method, controls
+        run: ./run_and_check.sh python3 null_value_c.py
+      - name: ray_a.py, fixed ray and frequencies, ball arithmetic, controls
+        run: ./run_and_check.sh python3 ray_a.py
+      - name: ray_b.py, the same with closed forms and mpmath intervals, controls
+        run: ./run_and_check.sh python3 ray_b.py
+      - name: cell_matrices.py, leading part with finite matrices, controls
+        run: ./run_and_check.sh python3 cell_matrices.py
+      - name: cell_spins.py, leading part at finite spins, controls
+        run: ./run_and_check.sh python3 cell_spins.py

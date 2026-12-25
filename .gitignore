@@ -1,0 +1,7 @@
+__pycache__/
+.swarm/
+.claude-flow/
+*.aux
+*.log
+*.out
+.DS_Store

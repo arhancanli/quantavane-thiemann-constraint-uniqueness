@@ -1,0 +1,69 @@
+cff-version: 1.2.0
+message: "If you use this paper or the programs, please cite them as below. The operators and the question are from T. Thiemann, gr-qc/9606089 and gr-qc/9606090. The form of solutions near an attracting ray is due to A. Hassell, R. Melrose and A. Vasy, math/0502398."
+title: "The symmetric Hamiltonian constraint of loop quantum gravity is not essentially self-adjoint: vertices of valence three"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-25
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-thiemann-constraint-uniqueness"
+preferred-citation:
+  type: article
+  title: "The symmetric Hamiltonian constraint of loop quantum gravity is not essentially self-adjoint: vertices of valence three"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-thiemann-constraint-uniqueness"
+references:
+  - type: article
+    title: "Quantum spin dynamics (QSD)"
+    authors:
+      - family-names: Thiemann
+        given-names: Thomas
+    year: 1998
+    url: "https://arxiv.org/abs/gr-qc/9606089"
+  - type: article
+    title: "Quantum spin dynamics (QSD) II"
+    authors:
+      - family-names: Thiemann
+        given-names: Thomas
+    year: 1998
+    url: "https://arxiv.org/abs/gr-qc/9606090"
+  - type: article
+    title: "Introduction to modern canonical quantum general relativity"
+    authors:
+      - family-names: Thiemann
+        given-names: Thomas
+    year: 2001
+    url: "https://arxiv.org/abs/gr-qc/0110034"
+  - type: article
+    title: "Microlocal propagation near radial points and scattering for symbolic potentials of order zero"
+    authors:
+      - family-names: Hassell
+        given-names: Andrew
+      - family-names: Melrose
+        given-names: Richard
+      - family-names: Vasy
+        given-names: András
+    year: 2008
+    url: "https://arxiv.org/abs/math/0502398"
+  - type: article
+    title: "Equivalence of classical and quantum completeness for real principal type operators on the circle"
+    authors:
+      - family-names: Taira
+        given-names: Kouichi
+    year: 2020
+    url: "https://arxiv.org/abs/2004.07547"
+  - type: article
+    title: "Self-adjoint extensions of the Lorentzian Hamiltonian constraint of loop quantum gravity, and its size at vertices of valence three"
+    authors:
+      - family-names: Canli
+        given-names: Arhan
+        affiliation: Quantavane
+    year: 2026
+    url: "https://github.com/arhancanli/quantavane-lorentzian-constraint-extensions"
