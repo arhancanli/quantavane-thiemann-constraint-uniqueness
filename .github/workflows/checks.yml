@@ -36,3 +36,5 @@ jobs:
         run: ./run_and_check.sh python3 cell_matrices.py
       - name: cell_spins.py, leading part at finite spins, controls
         run: ./run_and_check.sh python3 cell_spins.py
+      - name: ray_weights.py, numbers for higher valence and time to infinity, floating point, controls
+        run: ./run_and_check.sh python3 ray_weights.py

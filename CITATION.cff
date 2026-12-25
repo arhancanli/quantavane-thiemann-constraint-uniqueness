@@ -7,7 +7,7 @@ authors:
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-25
-version: "1.0"
+version: "2.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-thiemann-constraint-uniqueness"
 preferred-citation:
@@ -59,6 +59,17 @@ references:
         given-names: Kouichi
     year: 2020
     url: "https://arxiv.org/abs/2004.07547"
+  - type: article
+    title: "On self-adjoint extensions and symmetries in quantum mechanics"
+    authors:
+      - family-names: Ibort
+        given-names: Alberto
+      - family-names: Lledó
+        given-names: Fernando
+      - family-names: Pérez-Pardo
+        given-names: Juan Manuel
+    year: 2015
+    url: "https://arxiv.org/abs/1402.5537"
   - type: article
     title: "Self-adjoint extensions of the Lorentzian Hamiltonian constraint of loop quantum gravity, and its size at vertices of valence three"
     authors:

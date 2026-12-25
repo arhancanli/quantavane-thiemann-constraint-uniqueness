@@ -1,12 +1,20 @@
 # Thiemann's symmetric Hamiltonian constraint is not essentially self-adjoint: vertices of valence three
 
-**Arhan Canli** (Quantavane). Preprint, 25 December 2026, version 1.0: `paper/main.tex`, `paper/main.pdf`. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, 25 December 2026, version 2.0: `paper/main.tex`, `paper/main.pdf`. Not peer reviewed.
 
 ## The question
 In 1996 **T. Thiemann** constructed a symmetric Hamiltonian constraint for loop quantum gravity, T[N] − H^E[N] up to conventions, with a Lorentzian part T and a Euclidean part H^E ([gr-qc/9606089](https://arxiv.org/abs/gr-qc/9606089), [gr-qc/9606090](https://arxiv.org/abs/gr-qc/9606090)). A symmetric operator generates a unitary group only after a self-adjoint extension has been chosen. Is there exactly one? For H^E there is ([our earlier preprint](https://github.com/arhancanli/quantavane-euclidean-constraint-self-adjoint)). For the full constraint extensions exist ([another earlier preprint](https://github.com/arhancanli/quantavane-lorentzian-constraint-extensions)), and their number was open. In a review of 2001 ([gr-qc/0110034](https://arxiv.org/abs/gr-qc/0110034), p. 176) Thiemann considered it likely "that all operators in question are essentially self-adjoint".
 
 ## The result
 **Theorem.** Let a graph have a vertex v of valence three with linearly independent tangents, let there be gauge invariant states with non-zero spin on all its edges, and let N(v) ≠ 0. On these states both deficiency indices of b T[N] + c H^E[M] are infinite, for all real functions N, M and all real b ≠ 0, c. In particular T[N] and T[N] − H^E[N], on the domain of all finite sums of spin networks, are not essentially self-adjoint for any real lapse N ≠ 0.
+
+**Any valence (Theorem 19, added in version 2.0).** The same holds if v has any valence n ≥ 3 and its tangents lie on exactly three linearly independent rays. At valence four this means that two of the edges leave the vertex in the same direction. Such edges act together like one edge.
+
+**The whole space (Corollary 26).** On the domain of all finite sums of spin networks both deficiency indices are equal to the cardinality of the continuum, for every real lapse N ≠ 0.
+
+**One vertex at a time (Proposition 18).** Whether the constraint on a graph is essentially self-adjoint is decided at its single vertices, each for itself. Vertices whose tangents lie in one plane, or where the lapse is zero, never matter.
+
+**Symmetries (Theorem 27).** At a vertex of valence three the symmetries that the paper lists never leave exactly one extension. Gauge invariance, all relabellings of the edges and complex conjugation together leave continuum many. On graphs whose vertices with independent tangents all have valence three, the unitary groups can also be chosen with U(N)U(M) = U(N+M) and covariant under those diffeomorphisms that carry the chosen arcs along; there, too, continuum many choices remain. For other graphs and other diffeomorphisms nothing is proved.
 
 The operators are those of the 1996 papers with their volume. Three specifications: one fixed arc for each pair of edges at a vertex; commutators in all places of equation (3.5); no triples of edges with dependent tangents.
 
@@ -15,19 +23,21 @@ The operators are those of the 1996 papers with their volume. Three specificatio
 **Why.** On thin triangles of spins the constraint contains a motion in which the spins grow like the solutions of dj/dt = const · j^(7/4) and become infinite in finite time. This motion follows a ray in phase space that attracts its neighbours. The proof constructs infinitely many square integrable vectors that follow the ray.
 
 ## What does not follow
-- Nothing about graphs that have only vertices of valence four and more. There the question is open.
+- Nothing about vertices whose tangents span space and lie on four or more rays, where opposite directions count as two rays. There the question is open. At valence four these are six classes: two edges with opposite directions; three tangents in one plane, with one of them between the two others or spread around the whole plane; four rays over a convex quadrilateral; one ray inside the cone of the three others; four rays as in a tetrahedron. At higher valence the vertex of a cubic lattice belongs to them.
+- Nothing about covariance under diffeomorphisms that move the chosen arcs, or on graphs with other vertices than those named above. The freedom that Theorem 27 uses is the dependence on a conserved number, the class angle of the three arcs.
 - Nothing about other regularisations, for example operators that keep the graph, such as the one in [arXiv:2003.13622](https://arxiv.org/abs/2003.13622), p. 13, which is called essentially self-adjoint there. With a volume that is changed near flat vertices (and, above valence three, projections in another place) the extension is unique (Theorems 3 and 14 of the [earlier preprint](https://github.com/arhancanli/quantavane-lorentzian-constraint-extensions)).
-- Nothing about states that are averaged over diffeomorphisms, solutions of the constraint, observables, the constraint algebra or the semiclassical limit. A preferred extension is not excluded.
+- Nothing about states that are averaged over diffeomorphisms, solutions of the constraint, observables, the constraint algebra or the semiclassical limit. A preferred extension is not excluded; Theorem 27 says only that at a vertex of valence three the symmetries named there do not select one. The result is no objection to loop quantum gravity as a whole: it says that one precise form of one operator needs a further choice.
 - "Infinite spin" is not infinite volume: on these states the volume at the vertex is zero, and the areas of small surfaces across the edges grow.
 
 ## Whose ideas these are
 - The operators and the question: T. Thiemann.
 - The form of solutions near an attracting ray, a power of the radius times an oscillator state: A. Hassell, R. Melrose, A. Vasy ([math/0502398](https://arxiv.org/abs/math/0502398)); normal forms near such a ray: V. Guillemin, D. Schaeffer (1977).
 - Square integrability of such solutions for order larger than one: K. Taira ([arXiv:2004.07547](https://arxiv.org/abs/2004.07547)), on the circle. The same scheme with transversal oscillators for a radiation Hamiltonian: [trureturing-experiments](https://github.com/the-omega-institute/trureturing-experiments), pull requests 2511, 2644, 2678 (10 December 2026, made by AI programs).
+- Symmetric operators and extensions that are invariant under a group: R. S. Phillips (1961), A. N. Kochubei (1979); A. Ibort, F. Lledó, J. M. Pérez-Pardo ([arXiv:1402.5537](https://arxiv.org/abs/1402.5537)).
 - Extensions that are not unique in loop quantum cosmology: W. Kamiński, T. Pawłowski ([arXiv:0912.0162](https://arxiv.org/abs/0912.0162)); M. Assanioussi, A. Dapor, K. Liegener, T. Pawłowski ([arXiv:1906.05315](https://arxiv.org/abs/1906.05315)); O. Gallegos, T. Matos, H. Morales-Técotl ([arXiv:2412.07916](https://arxiv.org/abs/2412.07916)).
 - Essential self-adjointness of another operator, without volume, on states with one vertex of valence two: C. Zhang, J. Lewandowski, Y. Ma ([arXiv:1805.08644](https://arxiv.org/abs/1805.08644)).
 
-The paper says what was searched and what was not. There is no statement of priority.
+The paper says what was searched and what was not. For the statements added in version 2.0 the search was small. There is no statement of priority.
 
 ## Programs
 The proof is by hand, except for two finite sets of inequalities. Each is proved with interval arithmetic by two programs that share no code. Python 3 with NumPy, mpmath and python-flint, less than a minute in all:
@@ -38,11 +48,16 @@ The proof is by hand, except for two finite sets of inequalities. Each is proved
 - `null_value_a.py`, `null_value_b.py`: one eigenvalue of an explicit Jacobi matrix, and two others that have none nearby.
 - `ray_a.py`, `ray_b.py`: position of the ray and its three real frequencies.
 - `null_value_c.py`, `cell_matrices.py`, `cell_spins.py`: additional checks of the closed forms and of the leading part of the operator, one of them at finite spins.
+- `ray_weights.py` (version 2.0): numbers for the added sections in floating point, not used in a proof.
 
 All contain wrong statements as controls, which have to be rejected.
 
 ## How it was made
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. Nobody outside the project has checked it.
+
+## Versions
+- **2.0** (25 December 2026): Sections 13 to 15 and 1.7 were added: vertices of any valence with tangents on three rays, single vertices, the whole kinematical space, symmetries, and two remarks on the motion at infinite spin. The sentences on valence four and more, which said that everything there is open, were made exact. Version 1.0 gave the law dj/dt = const · j^(7/4) without the constant; Remark 29 adds it. All statements, proofs and numbers of version 1.0 are unchanged.
+- **1.0** (25 December 2026).
 
 ## License
 Text: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).
