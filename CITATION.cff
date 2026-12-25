@@ -6,8 +6,8 @@ authors:
     given-names: Arhan
     affiliation: Quantavane
     email: arhan@quantavane.com
-date-released: 2026-12-25
-version: "2.1"
+date-released: 2026-12-26
+version: "2.2"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-thiemann-constraint-uniqueness"
 preferred-citation:
@@ -78,3 +78,11 @@ references:
         affiliation: Quantavane
     year: 2026
     url: "https://github.com/arhancanli/quantavane-lorentzian-constraint-extensions"
+  - type: article
+    title: "A symmetric Hamiltonian of loop quantum gravity that keeps the graph is not essentially self-adjoint on a special graph with four vertices"
+    authors:
+      - family-names: Canli
+        given-names: Arhan
+        affiliation: Quantavane
+    year: 2026
+    url: "https://github.com/arhancanli/quantavane-graph-preserving-hamiltonian"
