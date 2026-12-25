@@ -13,12 +13,12 @@
 \emergencystretch=1.8em
 \title{\vspace{-8mm}The symmetric Hamiltonian constraint of loop quantum gravity\\is not essentially self-adjoint: vertices of valence three}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 2.0, 25 December 2026}
+\date{Preprint, version 2.1, 25 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-In 1996 Thiemann constructed a symmetric Hamiltonian constraint for loop quantum gravity, $T[N]-H^E[N]$ up to conventions, with a Lorentzian part $T$ and a Euclidean part $H^E$. We showed earlier that it has self-adjoint extensions. Here we prove that they are not unique. Let a graph carry gauge invariant states and have a vertex $v$ of any valence whose tangents lie on exactly three linearly independent rays, with lapse $N(v)\ne0$. Then both deficiency indices of $b\,T[N]+c\,H^E[M]$ on the states of this graph are infinite, for all real functions $N$, $M$ and real $b\ne0$, $c$. At valence four this means that two edges leave $v$ in the same direction. On the domain of all finite sums of spin networks both indices have the cardinality of the continuum for every real $N\ne0$. For vertices whose tangents span space and lie on four or more rays, opposite directions counted separately, the question is open. At a vertex of valence three, gauge invariance, all relabellings of the edges and complex conjugation together leave continuum many extensions. We use the volume of 1996 and one fixed arc for each pair of edges, and leave out triples of edges with dependent tangents. The reason is classical: on thin triangles the spins grow like $\dot\jmath=\mathrm{const}\cdot j^{7/4}$ and become infinite in finite time, along an attracting ray in phase space. The proof constructs infinitely many square integrable vectors that follow it. It is by hand, except for two finite sets of inequalities, each proved with interval arithmetic by two different programs. Nothing follows for other regularisations, for solutions of the constraint or for the semiclassical limit. This is a preprint, not peer reviewed.
+In 1996 Thiemann constructed a symmetric Hamiltonian constraint for loop quantum gravity, $T[N]-H^E[N]$ up to conventions, with a Lorentzian part $T$ and a Euclidean part $H^E$. We showed earlier that it has self-adjoint extensions. Here we prove that they are not unique. Let a graph carry gauge invariant states and have a vertex $v$ of any valence whose tangents lie on exactly three linearly independent rays, with lapse $N(v)\ne0$. Then both deficiency indices of $b\,T[N]+c\,H^E[M]$ on the states of this graph are infinite, for all real functions $N$, $M$ and real $b\ne0$, $c$. At valence four this means that two edges leave $v$ in the same direction. On the domain of all finite sums of spin networks both indices have the cardinality of the continuum for every real $N\ne0$. For vertices whose tangents span space and lie on four or more rays, opposite directions counted separately, the question is open. At a vertex of valence three, gauge invariance, all relabellings of the edges and complex conjugation together leave continuum many extensions. We use the volume of 1996 and one fixed arc for each pair of edges, and leave out triples of edges with dependent tangents. The reason is classical: on thin triangles the spins grow like $\dot\jmath=\mathrm{const}\cdot j^{7/4}$ and become infinite in finite time, along an attracting ray in phase space. The proof constructs infinitely many square integrable vectors that follow it. It is by hand, except for two finite sets of inequalities, each proved with interval arithmetic by two different programs, and one set also in Lean. Nothing follows for other regularisations, for solutions of the constraint or for the semiclassical limit. This is a preprint, not peer reviewed.
 \end{abstract}
 
 \section{Introduction}
@@ -92,6 +92,8 @@ Sections~\ref{secHigh}, \ref{secSym} and \ref{secMotion} were added. The stateme
 \emph{Symmetries.} Theorem~\ref{sym}: at a vertex of valence three no set of the symmetries listed in Section~\ref{secSym} leaves exactly one extension, and the list gauge invariance, relabellings, complex conjugation leaves continuum many. On graphs whose vertices with independent tangents all have valence three this is also true together with $U(N)U(M)=U(N+M)$ and with covariance under those diffeomorphisms that carry the arcs along. Other graphs and other diffeomorphisms are not included.
 
 \emph{The constant in $\dot\jmath=\mathrm{const}\cdot j^{7/4}$.} It was not given in version 1.0. Remark~\ref{time} gives it, in floating point.
+
+\emph{Version 2.1} adds proofs of three parts of this paper in Lean, described at the end of Section~\ref{secProg}. No statement, proof or number is changed.
 
 \section{The operators}\label{secOp}
 \subsection{Definitions}
@@ -537,6 +539,16 @@ The proof uses programs only for Propositions~\ref{nullprop} and \ref{rayprop}. 
 
 \texttt{ray\_weights.py} was added in version 2.0. It is in floating point and not used in a proof. It computes the numbers of Remark~\ref{time}, the ray of Lemma~\ref{weights} for three sets of weights together with its image under the exchange of two edges, and the numbers $c_I$ of Lemma~\ref{momentum} at $a^0$ for the class sizes $(2,1,1)$, $i=1$, and $(1,1,2)$, $i=3$.
 
+\emph{Lean (added in version 2.1).} The folder \texttt{lean} contains proofs of three parts of this paper in Lean~4 with its library Mathlib. Theorem~\ref{main} and the other theorems of this paper are not proved there. What is proved, with the three standard axioms of Lean only, is the following.
+
+(1) Lemma~\ref{form}, with another proof, and the general part of Steps~2, 3, 4 and~6 in the proof of Theorem~\ref{Ta}. Let an operator act by symmetric blocks between the summands of a Hilbert sum, each of them connected with finitely many others, on the finite sums. A square summable family whose image, computed on each summand, is square summable lies in the domain of the adjoint, and for two such families the flux through finite cut-offs tends to $\mathsf B$. If $\mathsf B(\psi_a,\psi_b)=ic_a\delta_{ab}$ with $c_a>0$ for infinitely many such families $\psi_a$, then $n_+=\infty$. If moreover a unitary map takes the operator, with its domain, to its negative, then $n_-=\infty$.
+
+(2) Lemma~\ref{tail}, with $C=3^{1/2}2^{1/4}/64$, for the numbers that are defined by \eqref{betaN}, \eqref{dN}, \eqref{o} and \eqref{cN}.
+
+(3) Proposition~\ref{nullprop}, as a statement on the square summable solutions of the recurrence that belongs to $C_M$, for real $s$. The proof runs a continued fraction from the site $64$ downwards. Its inequalities are statements on integers, which the kernel of Lean evaluates; for $N\ge64$ it uses~(2).
+
+Not formalised are the operators, and so the statement that $d_N$ and $\beta_N$ are their matrix elements (Theorem~\ref{cell}); the bounded inverses of $C_{30}-s_0$ and $C_{32}-s_0$ and the decay of $\Phi$; the ray (Proposition~\ref{rayprop}); the vectors $\psi_{\mathsf n}$ and their size (Proposition~\ref{vectors}); the value of $\mathsf B(\psi_{\mathsf n},\psi_{\mathsf n'})$ in Step~3 and the exchange of two edges in Step~6, which are hypotheses in~(1); and everything in Section~\ref{secFull} and in Sections~\ref{secHigh} to~\ref{secMotion}. The file \texttt{TUStatements.lean} contains the statements with all hypotheses, and \texttt{README\_LEAN.md} compares them with this paper.
+
 \section{Vertices of higher valence}\label{secHigh}
 This section and the next two were added in version 2.0. They stand at the end, so that the numbers of the older statements do not change.
 
@@ -767,7 +779,7 @@ In floating point (program \texttt{ray\_weights.py}) $\ip\Phi\Phi=658$, and for 
 The picture that one may read from this is heuristic. What leaves along a ray cannot come back along the same ray. In the extension with $W=S_v$ it comes back along the ray of the vertex with two edges exchanged, that is, with the opposite orientation, and with the same states of the slow oscillators. A general extension is then a rule that connects the rays on which the motion goes out with those on which it comes in, like a scattering matrix at infinite spin. We have proved neither a statement on the time evolution of wave packets through infinite spin, nor that these rays are the only ways to infinity.\end{remark}
 
 \section*{Statement on the use of artificial intelligence, and status}
-AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the Lean files, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The theorems have not been formalized in a proof assistant. Three parts of the proof have been, see the end of Section~\ref{secProg}.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}
 \bibitem{AALM} E.~Alesci, M.~Assanioussi, J.~Lewandowski, I.~M\"akinen, Hamiltonian operator for loop quantum gravity coupled to a scalar field, Phys.\ Rev.\ D 91 (2015) 124067, arXiv:1504.02068.
