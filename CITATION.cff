@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this paper or the programs, please cite them as below. The operators and the question are from T. Thiemann, gr-qc/9606089 and gr-qc/9606090. The form of solutions near an attracting ray is due to A. Hassell, R. Melrose and A. Vasy, math/0502398."
+message: "If you use this paper, the programs or the Lean files, please cite them as below. The operators and the question are from T. Thiemann, gr-qc/9606089 and gr-qc/9606090. The form of solutions near an attracting ray is due to A. Hassell, R. Melrose and A. Vasy, math/0502398."
 title: "The symmetric Hamiltonian constraint of loop quantum gravity is not essentially self-adjoint: vertices of valence three"
 authors:
   - family-names: Canli
@@ -7,7 +7,7 @@ authors:
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-25
-version: "2.0"
+version: "2.1"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-thiemann-constraint-uniqueness"
 preferred-citation:

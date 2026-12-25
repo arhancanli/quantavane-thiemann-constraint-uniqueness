@@ -3,3 +3,6 @@ __pycache__/
 *.log
 *.out
 .DS_Store
+.lake/
+*.olean
+lean/axioms.txt

@@ -1,6 +1,6 @@
 # Thiemann's symmetric Hamiltonian constraint is not essentially self-adjoint: vertices of valence three
 
-**Arhan Canli** (Quantavane). Preprint, 25 December 2026, version 2.0: `paper/main.tex`, `paper/main.pdf`. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, 25 December 2026, version 2.1: `paper/main.tex`, `paper/main.pdf`. Not peer reviewed.
 
 ## The question
 In 1996 **T. Thiemann** constructed a symmetric Hamiltonian constraint for loop quantum gravity, T[N] − H^E[N] up to conventions, with a Lorentzian part T and a Euclidean part H^E ([gr-qc/9606089](https://arxiv.org/abs/gr-qc/9606089), [gr-qc/9606090](https://arxiv.org/abs/gr-qc/9606090)). A symmetric operator generates a unitary group only after a self-adjoint extension has been chosen. Is there exactly one? For H^E there is ([our earlier preprint](https://github.com/arhancanli/quantavane-euclidean-constraint-self-adjoint)). For the full constraint extensions exist ([another earlier preprint](https://github.com/arhancanli/quantavane-lorentzian-constraint-extensions)), and their number was open. In a review of 2001 ([gr-qc/0110034](https://arxiv.org/abs/gr-qc/0110034), p. 176) Thiemann considered it likely "that all operators in question are essentially self-adjoint".
@@ -52,12 +52,16 @@ The proof is by hand, except for two finite sets of inequalities. Each is proved
 
 All contain wrong statements as controls, which have to be rejected.
 
+## Lean
+Three parts of the proof are proved in Lean 4 with Mathlib, in the folder [`lean`](lean/README_LEAN.md), with the three standard axioms only: (1) the abstract criterion, that is Lemma 14 and the general part of the proof of Theorem 15: infinitely many independent streams to infinity in one direction make a deficiency index infinite; (2) the bounds and the limit of the closed forms d_N and c_N(M) (Lemma 6); (3) the eigenvalue of the matrix C_31 near 1.1603562706 and the gap in C_30 and C_32 (Proposition 7), which `null_value_a.py` and `null_value_b.py` prove too. **The theorems of the paper are not proved in Lean.** Not formalised are, among other things, the operators and the statement that d_N and beta_N are their matrix elements, the ray, the vectors that follow it, and the passage to the full operator. The list is in [`lean/README_LEAN.md`](lean/README_LEAN.md). [The workflow](https://github.com/arhancanli/quantavane-thiemann-constraint-uniqueness/actions/workflows/lean.yml) builds the files on a GitHub machine and prints one RESULT line.
+
 ## How it was made
-AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. Nobody outside the project has checked it.
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the Lean files, the literature search, the internal checks and the text. The author takes responsibility for the content. Nobody outside the project has checked it.
 
 ## Versions
+- **2.1** (25 December 2026): the folder `lean` with proofs of three parts of the paper in Lean 4, and a paragraph on it at the end of Section 12. The theorems of the paper are not proved in Lean. All statements, proofs, numbers and programs of version 2.0 are unchanged.
 - **2.0** (25 December 2026): Sections 13 to 15 and 1.7 were added: vertices of any valence with tangents on three rays, single vertices, the whole kinematical space, symmetries, and two remarks on the motion at infinite spin. The sentences on valence four and more, which said that everything there is open, were made exact. Version 1.0 gave the law dj/dt = const · j^(7/4) without the constant; Remark 29 adds it. All statements, proofs and numbers of version 1.0 are unchanged.
 - **1.0** (25 December 2026).
 
 ## License
-Text: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).
+Text: CC BY 4.0 (`LICENSE`). Programs and Lean files: MIT (`LICENSE-CODE`).
